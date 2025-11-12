@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه لباس استایل</title>
+    <style>
+        /* Reset و تنظیمات پایه */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* هدر و نویگیشن */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        /* بخش هیرو */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://via.placeholder.com/1500x600') center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #ff5252;
+        }
+
+        /* بخش محصولات */
+        .products-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+            color: #333;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #764ba2;
+        }
+
+        /* فوتر */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        /* بخش مدیریت محصولات (برای شما) */
+        .admin-panel {
+            background: #f1f3f4;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .add-product-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: #218838;
+        }
+
+        /* رسپانسیو */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">فروشگاه استایل</div>
+            <ul class="nav-links">
+                <li><a href="#home">خانه</a></li>
+                <li><a href="#products">محصولات</a></li>
+                <li><a href="#about">درباره ما</a></li>
+                <li><a href="#contact">تماس</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- بخش هیرو -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>جدیدترین مجموعه لباس‌ها</h1>
+            <p>با بهترین کیفیت و مناسب‌ترین قیمت‌ها</p>
+            <a href="#products" class="cta-button">مشاهده محصولات</a>
+        </div>
+    </section>
+
+    <!-- بخش محصولات -->
+    <section class="products-section" id="products">
+        <h2 class="section-title">محصولات ما</h2>
+        <div class="products-grid">
+            <!-- محصول ۱ -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x250" alt="پیراهن مردانه" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">پیراهن مردانه کلاسیک</h3>
+                    <p class="product-price">۲۹۰,۰۰۰ تومان</p>
+                    <button class="add-to-cart">افزودن به سبد خرید</button>
+                </div>
+            </div>
+
+            <!-- محصول ۲ -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x250" alt="بلوز زنانه" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">بلوز زنانه ابریشمی</h3>
+                    <p class="product-price">۱۸۰,۰۰۰ تومان</p>
+                    <button class="add-to-cart">افزودن به سبد خرید</button>
+                </div>
+            </div>
+
+            <!-- محصول ۳ -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x250" alt="شلوار جین" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">شلوار جین اسلیم</h3>
+                    <p class="product-price">۲۲۰,۰۰۰ تومان</p>
+                    <button class="add-to-cart">افزودن به سبد خرید</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- پنل مدیریت برای اضافه کردن محصول -->
+    <section class="admin-panel">
+        <div class="add-product-form">
+            <h2>افزودن محصول جدید</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName">نام محصول:</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">قیمت (تومان):</label>
+                    <input type="number" id="productPrice" required>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">توضیحات:</label>
+                    <textarea id="productDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">دسته‌بندی:</label>
+                    <select id="productCategory">
+                        <option value="men">مردانه</option>
+                        <option value="women">زنانه</option>
+                        <option value="kids">بچگانه</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productImage">آدرس تصویر:</label>
+                    <input type="text" id="productImage" placeholder="https://example.com/image.jpg">
+                </div>
+                <button type="submit" class="submit-btn">افزودن محصول</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer>
+        <p>تمامی حقوق برای فروشگاه استایل محفوظ است © ۲۰۲۴</p>
+    </footer>
+
+    <script>
+        // مدیریت فرم افزودن محصول
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const productData = {
+                name: document.getElementById('productName').value,
+                price: document.getElementById('productPrice').value,
+                description: document.getElementById('productDescription').value,
+                category: document.getElementById('productCategory').value,
+                image: document.getElementById('productImage').value || 'https://via.placeholder.com/300x250'
+            };
+
+            // در اینجا می‌توانید داده‌ها را به سرور ارسال کنید
+            console.log('محصول جدید:', productData);
+            
+            // نمایش پیام موفقیت
+            alert('محصول با موفقیت اضافه شد!');
+            
+            // ریست کردن فرم
+            this.reset();
+        });
+
+        // مدیریت دکمه‌های افزودن به سبد خرید
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productCard = this.closest('.product-card');
+                const productName = productCard.querySelector('.product-title').textContent;
+                const productPrice = productCard.querySelector('.product-price').textContent;
+                
+                alert(`محصول "${productName}" به سبد خرید اضافه شد!\nقیمت: ${productPrice}`);
+            });
+        });
+    </script>
+</body>
+</html>
